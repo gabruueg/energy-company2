@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Energy Company | O Futuro da Energia Solar</title>
+
+<!-- BOOTSTRAP ICONS -->
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080d16;
+    color: white;
+}
+
+:root {
+    --azul: #087cff;
+    --azul-claro: #00b4ff;
+    --preto: #080d16;
+    --cinza: #142238;
+}
+
+.container {
+    width: 84%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.botao {
+    display: inline-block;
+    background: var(--azul);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.botao:hover {
+    background: #005ac5;
+    transform: translateY(-3px);
+}
+
+.titulo {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.titulo span {
+    color: var(--azul-claro);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.titulo h2 {
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.titulo p {
+    color: #aab6c5;
+    line-height: 1.8;
+}
+
+/* CABEÇALHO */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #080d16;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 1px solid #203149;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--azul-claro);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--azul-claro);
+}
+
+.menu-icon {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* APRESENTAÇÃO */
+
+.inicio {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 150px 8% 80px;
+    background:
+    linear-gradient(90deg, #080d16 30%, rgba(8,13,22,.55)),
+    url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=85');
+    background-size: cover;
+    background-position: center;
+}
+
+.inicio-conteudo {
+    max-width: 700px;
+}
+
+.inicio small {
+    color: var(--azul-claro);
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.inicio h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.inicio h1 span {
+    color: var(--azul-claro);
+}
+
+.inicio p {
+    color: #c2ccda;
+    line-height: 1.9;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* BARRA DE INFORMAÇÕES */
+
+.informacoes {
+    background: #101a29;
+    padding: 40px 8%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+
+.info h3 {
+    color: var(--azul-claro);
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.info p {
+    color: #aab6c5;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* SOBRE A EMPRESA */
+
+section {
+    padding: 90px 8%;
+}
+
+.sobre {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.sobre-texto,
+.sobre-imagem {
+    flex: 1;
+}
+
+.sobre-texto h2 {
+    font-size: 36px;
+    margin: 18px 0;
+}
+
+.sobre-texto p {
+    color: #aab6c5;
+    line-height: 1.9;
+    margin-bottom: 17px;
+}
+
+.sobre-imagem img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.etiqueta {
+    color: var(--azul-claro);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* OBJETIVO */
+
+.objetivo {
+    background: #101a29;
+}
+
+.objetivo-conteudo {
+    max-width: 950px;
+    margin: auto;
+    text-align: center;
+}
+
+.objetivo-conteudo h2 {
+    font-size: 36px;
+    margin: 20px 0;
+}
+
+.objetivo-conteudo p {
+    color: #aab6c5;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+/* PRODUTO */
+
+.produto {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.produto-texto,
+.produto-imagem {
+    flex: 1;
+}
+
+.produto-imagem img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.produto-texto h2 {
+    font-size: 36px;
+    margin: 20px 0;
+}
+
+.produto-texto p {
+    color: #aab6c5;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.lista {
+    list-style: none;
+}
+
+.lista li {
+    margin: 15px 0;
+    color: #d5e1ee;
+}
+
+.lista i {
+    color: var(--azul-claro);
+    margin-right: 10px;
+}
+
+/* DIFERENCIAIS */
+
+.diferenciais {
+    background: #101a29;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: #18283d;
+    padding: 30px;
+    border: 1px solid #263c58;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--azul);
+}
+
+.card i {
+    font-size: 40px;
+    color: var(--azul-claro);
+}
+
+.card h3 {
+    margin: 20px 0 12px;
+}
+
+.card p {
+    color: #aab6c5;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* MISSÃO, VISÃO E VALORES */
+
+.identidade {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.identidade-card {
+    background: #142238;
+    text-align: center;
+    padding: 35px 25px;
+    border-radius: 10px;
+    border-bottom: 3px solid var(--azul);
+}
+
+.identidade-card i {
+    font-size: 40px;
+    color: var(--azul-claro);
+}
+
+.identidade-card h3 {
+    margin: 20px 0;
+}
+
+.identidade-card p {
+    color: #aab6c5;
+    line-height: 1.8;
+}
+
+/* BENEFÍCIOS */
+
+.beneficios {
+    background: #101a29;
+}
+
+.beneficios-lista {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.beneficio {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.beneficio i {
+    color: var(--azul-claro);
+    font-size: 30px;
+}
+
+.beneficio p {
+    color: #aab6c5;
+    margin-top: 8px;
+    line-height: 1.7;
+}
+
+/* PERGUNTAS FREQUENTES */
+
+.perguntas {
+    max-width: 850px;
+    margin: auto;
+}
+
+.pergunta {
+    background: #142238;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.pergunta h3 {
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.resposta {
+    display: none;
+    color: #aab6c5;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.pergunta.ativa .resposta {
+    display: block;
+}
+
+/* CONTATO */
+
+.contato {
+    background: #101a29;
+    text-align: center;
+}
+
+.contato-form {
+    max-width: 600px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contato-form input,
+.contato-form textarea {
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #30445e;
+    background: #080d16;
+    color: white;
+    outline: none;
+}
+
+.contato-form input:focus,
+.contato-form textarea:focus {
+    border-color: var(--azul-claro);
+}
+
+.contato-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* RODAPÉ */
+
+footer {
+    background: #050910;
+    padding: 40px 8%;
+    text-align: center;
+    border-top: 1px solid #203149;
+}
+
+footer p {
+    color: #8998aa;
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+.redes {
+    margin: 20px 0;
+}
+
+.redes a {
+    font-size: 25px;
+    color: var(--azul-claro);
+    margin: 0 12px;
+}
+
+/* ANIMAÇÃO */
+
+.revelar {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .8s;
+}
+
+.revelar.ativo {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width: 900px) {
+
+    .menu-icon {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #080d16;
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    nav.ativo {
+        display: flex;
+    }
+
+    .header-botao {
+        display: none;
+    }
+
+    .sobre,
+    .produto {
+        flex-direction: column;
+    }
+
+    .cards,
+    .identidade {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .inicio h1 {
+        font-size: 42px;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .cards,
+    .identidade,
+    .informacoes,
+    .beneficios-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .inicio h1 {
+        font-size: 34px;
+    }
+
+    section {
+        padding: 70px 6%;
+    }
+
+    .titulo h2 {
+        font-size: 28px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CABEÇALHO -->
+
+<header>
+
+    <div class="logo">
+        ENERGY<span>COMPANY.</span>
+    </div>
+
+    <nav id="menu">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Empresa</a>
+        <a href="#objetivo">Objetivo</a>
+        <a href="#produto">Produto</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#contato">Contato</a>
+    </nav>
+
+    <a href="#contato" class="botao header-botao">
+        Fale conosco
+    </a>
+
+    <i class="bi bi-list menu-icon" id="menu-icon"></i>
+
+</header>
+
+
+<!-- APRESENTAÇÃO PRINCIPAL -->
+
+<section class="inicio" id="inicio">
+
+    <div class="inicio-conteudo revelar">
+
+        <small>INOVAÇÃO • TECNOLOGIA • SUSTENTABILIDADE</small>
+
+        <h1>
+            Uma nova geração de painéis solares com
+            <span>mais resistência.</span>
+        </h1>
+
+        <p>
+            A Energy Company é uma empresa focada no desenvolvimento
+            de soluções inovadoras para o setor de energia solar.
+            Nosso propósito é aprimorar os painéis solares convencionais,
+            buscando maior resistência à água, à umidade e ao calor intenso.
+            Queremos transformar a maneira como a tecnologia solar é desenvolvida.
+        </p>
+
+        <a href="#objetivo" class="botao">
+            Conheça nossa proposta
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- INFORMAÇÕES -->
+
+<div class="informacoes">
+
+    <div class="info">
+        <h3>Inovação</h3>
+        <p>Desenvolvimento de novas tecnologias para energia solar.</p>
+    </div>
+
+    <div class="info">
+        <h3>Resistência</h3>
+        <p>Foco em proteção contra condições climáticas.</p>
+    </div>
+
+    <div class="info">
+        <h3>Sustentabilidade</h3>
+        <p>Incentivo à utilização de energia limpa e renovável.</p>
+    </div>
+
+</div>
+
+
+<!-- SOBRE A EMPRESA -->
+
+<section class="sobre" id="sobre">
+
+    <div class="sobre-texto revelar">
+
+        <span class="etiqueta">SOBRE A ENERGY COMPANY</span>
+
+        <h2>Uma empresa criada para inovar o futuro da energia.</h2>
+
+        <p>
+            A Energy Company surgiu com a ideia de desenvolver
+            melhorias para os painéis solares encontrados atualmente
+            no mercado.
+        </p>
+
+        <p>
+            Percebemos que as condições climáticas podem representar
+            desafios para os sistemas fotovoltaicos. Por isso, nossa
+            proposta é pesquisar e desenvolver soluções que aumentem
+            a resistência dos equipamentos contra chuva, umidade
+            e temperaturas elevadas.
+        </p>
+
+        <p>
+            Acreditamos que a tecnologia pode evoluir constantemente
+            e que pequenas melhorias podem contribuir para um futuro
+            energético mais eficiente e sustentável.
+        </p>
+
+    </div>
+
+    <div class="sobre-imagem revelar">
+
+        <img
+        src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1000&q=85"
+        alt="Energia solar">
+
+    </div>
+
+</section>
+
+
+<!-- OBJETIVO -->
+
+<section class="objetivo" id="objetivo">
+
+    <div class="objetivo-conteudo revelar">
+
+        <span class="etiqueta">NOSSO OBJETIVO</span>
+
+        <h2>Melhorar o que já existe para criar algo ainda melhor.</h2>
+
+        <p>
+            O principal objetivo da Energy Company é desenvolver
+            uma nova proposta de painel solar, utilizando tecnologias
+            e materiais aprimorados para oferecer maior resistência
+            em comparação com os modelos convencionais.
+        </p>
+
+        <p>
+            Nossa proposta envolve melhorar a proteção externa dos
+            painéis contra a entrada de água e umidade, além de
+            desenvolver soluções estruturais que suportem melhor
+            a exposição a temperaturas elevadas.
+        </p>
+
+        <p>
+            Também buscamos preservar a eficiência energética,
+            a segurança e a durabilidade dos equipamentos.
+            Dessa maneira, queremos contribuir para que os sistemas
+            solares sejam cada vez mais confiáveis.
+        </p>
+
+        <a href="#produto" class="botao">
+            Conheça nosso produto
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- PRODUTO -->
+
+<section class="produto" id="produto">
+
+    <div class="produto-imagem revelar">
+
+        <img
+        src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=85"
+        alt="Painéis solares fotovoltaicos">
+
+    </div>
+
+    <div class="produto-texto revelar">
+
+        <span class="etiqueta">NOSSA INOVAÇÃO</span>
+
+        <h2>Energy Solar Pro</h2>
+
+        <p>
+            O Energy Solar Pro é o conceito de painel solar
+            desenvolvido pela Energy Company. Ele representa
+            nossa proposta de evolução dos painéis fotovoltaicos
+            convencionais.
+        </p>
+
+        <p>
+            A ideia é utilizar uma estrutura aprimorada e materiais
+            desenvolvidos para oferecer maior proteção contra
+            condições climáticas adversas, sem deixar de lado
+            a produção de energia limpa.
+        </p>
+
+        <ul class="lista">
+
+            <li>
+                <i class="bi bi-check-circle-fill"></i>
+                Proteção aprimorada contra água e umidade.
+            </li>
+
+            <li>
+                <i class="bi bi-check-circle-fill"></i>
+                Maior resistência a temperaturas elevadas.
+            </li>
+
+            <li>
+                <i class="bi bi-check-circle-fill"></i>
+                Foco em durabilidade e segurança.
+            </li>
+
+            <li>
+                <i class="bi bi-check-circle-fill"></i>
+                Tecnologia voltada à eficiência energética.
+            </li>
+
+            <li>
+                <i class="bi bi-check-circle-fill"></i>
+                Desenvolvimento com responsabilidade ambiental.
+            </li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- DIFERENCIAIS -->
+
+<section class="diferenciais" id="diferenciais">
+
+    <div class="titulo revelar">
+
+        <span>POR QUE SOMOS DIFERENTES?</span>
+
+        <h2>Nossos diferenciais</h2>
+
+        <p>
+            Conheça os principais pontos que orientam
+            o desenvolvimento dos nossos produtos.
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card revelar">
+            <i class="bi bi-droplet-half"></i>
+            <h3>Resistência à água</h3>
+            <p>
+                Buscamos desenvolver uma proteção aprimorada
+                contra chuva, umidade e exposição à água,
+                respeitando os requisitos técnicos de segurança.
+            </p>
+        </div>
+
+        <div class="card revelar">
+            <i class="bi bi-thermometer-sun"></i>
+            <h3>Resistência ao calor</h3>
+            <p>
+                Pesquisamos soluções que permitam aos painéis
+                suportar melhor temperaturas elevadas e
+                condições de exposição solar.
+            </p>
+        </div>
+
+        <div class="card revelar">
+            <i class="bi bi-shield-check"></i>
+            <h3>Proteção aprimorada</h3>
+            <p>
+                Nosso projeto busca melhorar a estrutura externa
+                e a proteção dos componentes do equipamento.
+            </p>
+        </div>
+
+        <div class="card revelar">
+            <i class="bi bi-lightning-charge"></i>
+            <h3>Eficiência energética</h3>
+            <p>
+                Queremos unir resistência e tecnologia,
+                mantendo o foco na conversão da luz solar
+                em energia elétrica.
+            </p>
+        </div>
+
+        <div class="card revelar">
+            <i class="bi bi-cpu"></i>
+            <h3>Tecnologia</h3>
+            <p>
+                A inovação e a pesquisa são fundamentais
+                para desenvolver melhorias nos sistemas
+                de energia fotovoltaica.
+            </p>
+        </div>
+
+        <div class="card revelar">
+            <i class="bi bi-tree"></i>
+            <h3>Sustentabilidade</h3>
+            <p>
+                Nosso propósito é incentivar a utilização
+                de fontes renováveis e contribuir para
+                um futuro mais sustentável.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MISSÃO, VISÃO E VALORES -->
+
+<section>
+
+    <div class="titulo revelar">
+
+        <span>NOSSA IDENTIDADE</span>
+
+        <h2>Missão, visão e valores</h2>
+
+        <p>
+            Os princípios que representam nossa empresa
+            e orientam nossas decisões.
+        </p>
+
+    </div>
+
+    <div class="identidade">
+
+        <div class="identidade-card revelar">
+
+            <i class="bi bi-bullseye"></i>
+
+            <h3>Missão</h3>
+
+            <p>
+                Desenvolver soluções tecnológicas que aprimorem
+                os painéis solares convencionais, oferecendo
+                maior resistência, proteção e durabilidade,
+                contribuindo para a evolução da energia renovável.
+            </p>
+
+        </div>
+
+        <div class="identidade-card revelar">
+
+            <i class="bi bi-eye"></i>
+
+            <h3>Visão</h3>
+
+            <p>
+                Ser reconhecida pela inovação no setor de
+                energia solar, desenvolvendo produtos cada
+                vez mais resistentes, eficientes e acessíveis.
+            </p>
+
+        </div>
+
+        <div class="identidade-card revelar">
+
+            <i class="bi bi-gem"></i>
+
+            <h3>Valores</h3>
+
+            <p>
+                Inovação, qualidade, sustentabilidade,
+                responsabilidade, compromisso com a tecnologia
+                e busca constante por melhorias.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BENEFÍCIOS -->
+
+<section class="beneficios">
+
+    <div class="titulo revelar">
+
+        <span>NOSSOS BENEFÍCIOS</span>
+
+        <h2>Por que investir em nossa proposta?</h2>
+
+        <p>
+            Uma visão de futuro baseada em inovação,
+            proteção e sustentabilidade.
+        </p>
+
+    </div>
+
+    <div class="beneficios-lista">
+
+        <div class="beneficio revelar">
+            <i class="bi bi-shield-lock"></i>
+            <div>
+                <h3>Mais proteção</h3>
+                <p>
+                    Desenvolvimento voltado à proteção dos
+                    equipamentos contra condições ambientais.
+                </p>
+            </div>
+        </div>
+
+        <div class="beneficio revelar">
+            <i class="bi bi-calendar-check"></i>
+            <div>
+                <h3>Durabilidade</h3>
+                <p>
+                    Busca por materiais e estruturas que
+                    contribuam para aumentar a vida útil dos painéis.
+                </p>
+            </div>
+        </div>
+
+        <div class="beneficio revelar">
+            <i class="bi bi-lightning"></i>
+            <div>
+                <h3>Energia renovável</h3>
+                <p>
+                    Aproveitamento da luz solar como fonte
+                    de energia limpa e renovável.
+                </p>
+            </div>
+        </div>
+
+        <div class="beneficio revelar">
+            <i class="bi bi-cash-coin"></i>
+            <div>
+                <h3>Potencial de economia</h3>
+                <p>
+                    A energia solar pode ajudar a reduzir
+                    os gastos com eletricidade, dependendo
+                    das condições de instalação e consumo.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PERGUNTAS FREQUENTES -->
+
+<section>
+
+    <div class="titulo revelar">
+
+        <span>SAIBA MAIS</span>
+
+        <h2>Perguntas frequentes</h2>
+
+        <p>
+            Entenda melhor a proposta da Energy Company.
+        </p>
+
+    </div>
+
+    <div class="perguntas">
+
+        <div class="pergunta">
+
+            <h3>
+                O que é a Energy Company?
+                <i class="bi bi-plus-lg"></i>
+            </h3>
+
+            <div class="resposta">
+                A Energy Company é uma empresa fictícia
+                criada com a proposta de desenvolver
+                melhorias tecnológicas para painéis solares,
+                com foco em resistência à água e ao calor.
+            </div>
+
+        </div>
+
+        <div class="pergunta">
+
+            <h3>
+                Qual é o principal objetivo da empresa?
+                <i class="bi bi-plus-lg"></i>
+            </h3>
+
+            <div class="resposta">
+                Nosso principal objetivo é aprimorar os
+                painéis solares convencionais, desenvolvendo
+                soluções que aumentem a proteção, a resistência
+                e a durabilidade dos equipamentos.
+            </div>
+
+        </div>
+
+        <div class="pergunta">
+
+            <h3>
+                O que é o Energy Solar Pro?
+                <i class="bi bi-plus-lg"></i>
+            </h3>
+
+            <div class="resposta">
+                O Energy Solar Pro é o conceito de painel solar
+                da empresa. Sua proposta é reunir melhorias
+                estruturais e materiais para oferecer maior
+                resistência às condições climáticas.
+            </div>
+
+        </div>
+
+        <div class="pergunta">
+
+            <h3>
+                Os painéis são resistentes ao calor intenso?
+                <i class="bi bi-plus-lg"></i>
+            </h3>
+
+            <div class="resposta">
+                O projeto tem como objetivo desenvolver
+                melhorias para suportar temperaturas elevadas.
+                A resistência real dependerá dos materiais,
+                dos testes e das especificações técnicas
+                do produto final.
+            </div>
+
+        </div>
+
+        <div class="pergunta">
+
+            <h3>
+                A empresa já comercializa os produtos?
+                <i class="bi bi-plus-lg"></i>
+            </h3>
+
+            <div class="resposta">
+                A Energy Company é apresentada neste site
+                como um projeto fictício de inovação tecnológica.
+                O Energy Solar Pro representa uma proposta
+                conceitual de produto.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTATO -->
+
+<section class="contato" id="contato">
+
+    <div class="titulo revelar">
+
+        <span>FALE CONOSCO</span>
+
+        <h2>Vamos construir o futuro juntos?</h2>
+
+        <p>
+            Tem interesse em conhecer nossa proposta?
+            Envie uma mensagem para a Energy Company.
+            Será um prazer apresentar nossa ideia de inovação
+            no setor de energia solar.
+        </p>
+
+    </div>
+
+    <form class="contato-form" id="formulario">
+
+        <input
+        type="text"
+        id="nome"
+        placeholder="Seu nome completo"
+        required>
+
+        <input
+        type="email"
+        id="email"
+        placeholder="Seu endereço de e-mail"
+        required>
+
+        <input
+        type="tel"
+        id="telefone"
+        placeholder="Seu telefone">
+
+        <textarea
+        id="mensagem"
+        placeholder="Escreva sua mensagem..."
+        required></textarea>
+
+        <button type="submit" class="botao">
+            Enviar mensagem
+            <i class="bi bi-send"></i>
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- RODAPÉ -->
+
+<footer>
+
+    <div class="logo">
+        ENERGY<span>COMPANY.</span>
+    </div>
+
+    <p>
+        Mais resistência. Mais tecnologia.
+        Mais energia para o futuro.
+    </p>
+
+    <div class="redes">
+
+        <a href="#" aria-label="Instagram">
+            <i class="bi bi-instagram"></i>
+        </a>
+
+        <a href="#" aria-label="Facebook">
+            <i class="bi bi-facebook"></i>
+        </a>
+
+        <a href="#" aria-label="WhatsApp">
+            <i class="bi bi-whatsapp"></i>
+        </a>
+
+    </div>
+
+    <p>
+        Inovação e sustentabilidade para transformar
+        o futuro da energia.
+    </p>
+
+    <p>
+        © 2026 Energy Company.
+        Todos os direitos reservados.
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MENU MOBILE
+
+const menuIcon = document.getElementById("menu-icon");
+const menu = document.getElementById("menu");
+
+menuIcon.addEventListener("click", function() {
+
+    menu.classList.toggle("ativo");
+
+    menuIcon.classList.toggle("bi-list");
+    menuIcon.classList.toggle("bi-x");
+
+});
+
+
+// FECHAR MENU AO CLICAR NOS LINKS
+
+document.querySelectorAll("#menu a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        menu.classList.remove("ativo");
+
+        menuIcon.classList.add("bi-list");
+        menuIcon.classList.remove("bi-x");
+
+    });
+
+});
+
+
+// ANIMAÇÃO DOS ELEMENTOS
+
+function revelarElementos() {
+
+    const elementos = document.querySelectorAll(".revelar");
+
+    elementos.forEach(function(elemento) {
+
+        const posicao = elemento.getBoundingClientRect().top;
+
+        const alturaTela = window.innerHeight;
+
+        if (posicao < alturaTela - 100) {
+
+            elemento.classList.add("ativo");
+
+        }
+
+    });
+
+}
+
+window.addEventListener("scroll", revelarElementos);
+
+revelarElementos();
+
+
+// PERGUNTAS FREQUENTES
+
+const perguntas = document.querySelectorAll(".pergunta");
+
+perguntas.forEach(function(pergunta) {
+
+    pergunta.addEventListener("click", function() {
+
+        pergunta.classList.toggle("ativa");
+
+        const icone = pergunta.querySelector("i");
+
+        if (pergunta.classList.contains("ativa")) {
+
+            icone.classList.replace("bi-plus-lg", "bi-dash-lg");
+
+        } else {
+
+            icone.classList.replace("bi-dash-lg", "bi-plus-lg");
+
+        }
+
+    });
+
+});
+
+
+// FORMULÁRIO
+
+const formulario = document.getElementById("formulario");
+
+formulario.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const nome = document.getElementById("nome").value;
+
+    alert(
+        "Olá, " + nome +
+        "! Obrigado pelo interesse na Energy Company. " +
+        "Esta é uma demonstração do nosso formulário de contato."
+    );
+
+    formulario.reset();
+
+});
+
+</script>
+
+</body>
+</html>
